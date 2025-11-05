@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom utility to animate theme changes */
+:root {
+  --bg: 255 255 255;
+  --text: 17 24 39;
+}
+html.light {
+  --bg: 255 255 255;
+  --text: 17 24 39;
+}
+html.dark {
+  --bg: 8 10 15;
+  --text: 226 232 240;
+}
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--text));
+  transition: background-color .2s ease, color .2s ease;
+  min-height: 100%;
+}
