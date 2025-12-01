@@ -42,7 +42,7 @@ export default function CustomerDetails() {
       </div>
 
       <div className="mt-6">
-        <Link to="/customers" className="text-sm text-slate-600 dark:text-slate-300">← Back to customers</Link>
+        <Link to="/dashboard/customers" className="text-sm text-slate-600 dark:text-slate-300">← Back to customers</Link>
       </div>
     </div>
   )

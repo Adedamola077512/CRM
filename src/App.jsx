@@ -1,32 +1,38 @@
-import { Routes, Route, Link, useNavigate } from 'react-router-dom'
-import { useEffect, useState } from 'react'
-import Dashboard from './pages/Dashboard'
-import Signup from './pages/Signup'
-import Customers from './pages/Customers'
-import CustomerDetails from './pages/CustomerDetails'
-import Settings from './pages/Settings'
-import Sidebar from './components/Sidebar'
-import Topbar from './components/Topbar'
-import UpdateStudent from './pages/UpdateStudent'
+import { Routes, Route } from "react-router-dom";
+import Login from "./components/Login";
+
+import Dashboard from "./pages/Dashboard";
+import Signup from "./pages/Signup";
+import Customers from "./pages/Customers";
+import CustomerDetails from "./pages/CustomerDetails";
+import Settings from "./pages/Settings";
+import UpdateCustomer from "./pages/UpdateCustomer";
+import DeleteCustomer from "./pages/DeleteCustomer";
+import ViewCustomer from "./pages/ViewCustomer";
+import AddCustomer from "./pages/Addcustomer";
+
+import DashboardLayout from "./components/DashboardLayout";
 
 export default function App() {
-  const [sidebarOpen, setSidebarOpen] = useState(false)
   return (
-    <div className="min-h-screen flex">
-      <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-      <div className="flex-1 flex flex-col">
-        <Topbar onToggle={() => setSidebarOpen(s => !s)} />
-        <main className="p-6">
-          <Routes>
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/signup" element={<Signup />} />
-            <Route path="/customers" element={<Customers />} />
-            <Route path="/UpdateStudent" element={<UpdateStudent />} />
-            <Route path="/customers/:id" element={<CustomerDetails />} />
-            <Route path="/settings" element={<Settings />} />
-          </Routes>
-        </main>
-      </div>
-    </div>
-  )
+    <Routes>
+
+      {/* Public route */}
+      <Route path="/" element={<Login />} />
+
+      {/* Protected dashboard routes */}
+      <Route path="/dashboard" element={<DashboardLayout />}>
+        <Route index element={<Dashboard />} />
+        <Route path="signup" element={<Signup />} />
+        <Route path="customers" element={<Customers />} />
+        <Route path="customers/:id" element={<CustomerDetails />} />
+        <Route path="updatecustomer/:id" element={<UpdateCustomer />} />
+        <Route path="deletecustomer/:id" element={<DeleteCustomer />} />
+        <Route path="viewcustomer/:id" element={<ViewCustomer />} />
+        <Route path="settings" element={<Settings />} />
+        <Route path="addcustomer" element={<AddCustomer />} />
+      </Route>
+
+    </Routes>
+  );
 }

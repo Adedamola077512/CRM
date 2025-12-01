@@ -1,26 +1,28 @@
 module.exports = {
-  darkMode: 'class',
+  darkMode: "class",
   content: [
-    './index.html',
-    './src/**/*.{js,jsx,ts,tsx}'
+    "./index.html",
+    "./src/**/*.{js,jsx,ts,tsx}",
+    "node_modules/flowbite-react/**/*.{js,jsx,ts,tsx}",
+    "node_modules/flowbite/**/*.{js,jsx,ts,tsx}"
   ],
   theme: {
     extend: {
       colors: {
         brand: {
-          50: '#f5fbfb',
-          100: '#eaf7f6',
-          200: '#ccefe8',
-          300: '#9fdfd0',
-          400: '#54cbb9',
-          500: '#22C7AA',
-          600: '#1da48a',
-          700: '#15745f',
-          800: '#0f4b3f',
-          900: '#07271f'
-        }
-      }
+          50: "#f5fbfb",
+          100: "#eaf7f6",
+          200: "#ccefe8",
+          300: "#9fdfd0",
+          400: "#54cbb9",
+          500: "#22C7AA",
+          600: "#1da48a",
+          700: "#15745f",
+          800: "#0f4b3f",
+          900: "#07271f",
+        },
+      },
     },
   },
-  plugins: [],
-}
+  plugins: [require("flowbite/plugin")],
+};
